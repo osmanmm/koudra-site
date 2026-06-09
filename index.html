@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Koudra.com | Coming Soon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    body {
+      background: #020617;
+      overflow-x: hidden;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes moveParticles {
+      from { transform: translateX(-10%); }
+      to { transform: translateX(10%); }
+    }
+
+    @keyframes pulseLine {
+      0%, 100% { box-shadow: 0 0 20px rgba(34,211,238,.4); }
+      50% { box-shadow: 0 0 45px rgba(34,211,238,.9); }
+    }
+
+    .float { animation: float 5s ease-in-out infinite; }
+    .glow { animation: glow 4s ease-in-out infinite; }
+    .particles { animation: moveParticles 10s ease-in-out infinite alternate; }
+    .pulse-line { animation: pulseLine 3s ease-in-out infinite; }
+
+    .logo-k {
+      clip-path: polygon(0 0, 38% 0, 38% 35%, 80% 0, 100% 0, 58% 48%, 100% 100%, 78% 100%, 38% 62%, 38% 100%, 0 100%);
+    }
+  </style>
+</head>
+
+<body class="min-h-screen text-white">
+
+  <!-- Background -->
+  <div class="fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-gradient-to-br from-cyan-950 via-slate-950 to-indigo-950"></div>
+    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-cyan-500/25 blur-[120px] rounded-full glow"></div>
+    <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-purple-600/25 blur-[140px] rounded-full glow"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,.12),transparent_45%)]"></div>
+
+    <!-- Grid -->
+    <div class="absolute inset-0 opacity-10"
+      style="background-image: linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px); background-size: 80px 80px;">
+    </div>
+
+    <!-- Particles -->
+    <div class="particles absolute bottom-24 left-1/4 w-[900px] h-28 bg-gradient-to-r from-transparent via-cyan-300/30 to-pink-400/30 blur-xl rounded-full"></div>
+    <div class="particles absolute bottom-36 right-20 w-[350px] h-20 bg-orange-400/40 blur-2xl rounded-full rotate-[-12deg]"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="relative z-20 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex items-center">
+
+      <!-- Designed Logo -->
+      <div class="flex items-center gap-4">
+        <div class="relative w-20 h-16">
+          <div class="logo-k absolute inset-0 bg-gradient-to-br from-cyan-300 via-sky-500 to-blue-700 shadow-2xl shadow-cyan-400/50"></div>
+          <div class="logo-k absolute inset-1 bg-cyan-300/20 blur-md"></div>
+        </div>
+
+        <div>
+          <h1 class="text-4xl font-extrabold tracking-tight">
+            Koudra<span class="text-cyan-400">.com</span>
+          </h1>
+          <p class="text-sm text-slate-400 tracking-[4px] uppercase">
+            Digital Solutions
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="relative z-10 min-h-[75vh] flex items-center justify-center px-6 text-center">
+
+    <section class="max-w-4xl mx-auto">
+
+      <h2 class="float text-6xl md:text-8xl font-extrabold tracking-tight mb-8 drop-shadow-[0_0_30px_rgba(255,255,255,.6)]">
+        Coming Soon
+      </h2>
+
+      <p class="text-xl md:text-2xl text-slate-300 mb-8">
+        Building innovative digital solutions for tomorrow.
+      </p>
+
+      <p class="max-w-2xl mx-auto text-slate-400 text-lg leading-8 mb-12">
+        Koudra.com is preparing to launch a modern technology platform focused
+        on innovation, consulting, cloud solutions, AI services, and digital
+        transformation.
+      </p>
+
+      <div class="pulse-line inline-flex items-center gap-4 px-8 py-4 rounded-2xl border border-cyan-400/60 bg-slate-900/60 backdrop-blur-xl">
+        <span class="relative flex h-4 w-4">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-4 w-4 bg-cyan-300"></span>
+        </span>
+
+        <span class="text-lg font-bold uppercase tracking-wide">
+          Website Under Development
+        </span>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-20 border-t border-white/10 bg-slate-950/40 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-6 py-7">
+      <div class="flex flex-col md:flex-row justify-between items-center gap-5 text-sm text-slate-400">
+
+        <p>
+          © 2026 Koudra.com. All Rights Reserved.
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-5 text-center">
+          <a href="mailto:osman@koudra.com" class="hover:text-cyan-400 transition">
+            ✉ osman@koudra.com
+          </a>
+
+          <a href="tel:6130000000" class="hover:text-cyan-400 transition">
+            ☎ 613-000-0000
+          </a>
+
+          <span>
+            📍 Ottawa, ON, Canada
+          </span>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
