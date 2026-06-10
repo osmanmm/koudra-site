@@ -1,151 +1,494 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Koudra.com | Coming Soon</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Koudra.com — Coming Soon</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 
-  <style>
-    body {
-      background: #020617;
-      overflow-x: hidden;
-    }
+:root{
+  --bg:      #030D08;
+  --surface: #071510;
+  --card:    #0C1E12;
+  --border:  #1A3D22;
+  --g1:      #16A34A;
+  --g2:      #4ADE80;
+  --g3:      #86EFAC;
+  --g4:      #DCFCE7;
+  --muted:   #3A6145;
+  --text:    #E8F5ED;
+}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-14px); }
-    }
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;overflow-x:hidden}
 
-    @keyframes glow {
-      0%, 100% { opacity: 0.45; }
-      50% { opacity: 1; }
-    }
+/* ────── LAYOUT ────── */
+.page{
+  display:grid;
+  grid-template-columns:420px 1fr;
+  min-height:100vh;
+}
+@media(max-width:860px){
+  .page{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+}
 
-    @keyframes moveParticles {
-      from { transform: translateX(-10%); }
-      to { transform: translateX(10%); }
-    }
+/* ────── LEFT PANEL ────── */
+.left{
+  position:relative;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:3rem 2.5rem;
+  overflow:hidden;
+}
 
-    @keyframes pulseLine {
-      0%, 100% { box-shadow: 0 0 20px rgba(34,211,238,.4); }
-      50% { box-shadow: 0 0 45px rgba(34,211,238,.9); }
-    }
+/* SVG hex pattern */
+.left::before{
+  content:'';
+  position:absolute;inset:0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='60' height='52' viewBox='0 0 60 52' xmlns='http://www.w3.org/2000/svg'%3E%3Cpolygon points='30,2 58,17 58,35 30,50 2,35 2,17' fill='none' stroke='%231a3d22' stroke-width='0.8'/%3E%3C/svg%3E");
+  background-size:60px 52px;
+  opacity:1;
+}
 
-    .float { animation: float 5s ease-in-out infinite; }
-    .glow { animation: glow 4s ease-in-out infinite; }
-    .particles { animation: moveParticles 10s ease-in-out infinite alternate; }
-    .pulse-line { animation: pulseLine 3s ease-in-out infinite; }
+/* Radial green glow center */
+.left::after{
+  content:'';
+  position:absolute;
+  width:500px;height:500px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(22,163,74,0.12) 0%,transparent 70%);
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+}
 
-    .logo-k {
-      clip-path: polygon(0 0, 38% 0, 38% 35%, 80% 0, 100% 0, 58% 48%, 100% 100%, 78% 100%, 38% 62%, 38% 100%, 0 100%);
-    }
-  </style>
+/* Scan line */
+.scan{
+  position:absolute;
+  left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent 0%,rgba(74,222,128,0.6) 50%,transparent 100%);
+  animation:scan 6s linear infinite;
+  pointer-events:none;
+  z-index:3;
+}
+@keyframes scan{
+  0%  {top:-2px;opacity:0}
+  5%  {opacity:1}
+  95% {opacity:1}
+  100%{top:100%;opacity:0}
+}
+
+/* Corner accents */
+.corner{position:absolute;width:28px;height:28px}
+.corner::before,.corner::after{content:'';position:absolute;background:var(--g1)}
+.corner::before{width:2px;height:100%}
+.corner::after{width:100%;height:2px}
+.corner.tl{top:20px;left:20px}
+.corner.tr{top:20px;right:20px;transform:scaleX(-1)}
+.corner.bl{bottom:20px;left:20px;transform:scaleY(-1)}
+.corner.br{bottom:20px;right:20px;transform:scale(-1)}
+
+/* ── LOGO ── */
+.logo-wrap{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;
+  align-items:center;gap:1.8rem;
+}
+
+.logo-hex{
+  position:relative;
+  width:110px;height:110px;
+  display:flex;align-items:center;justify-content:center;
+}
+.logo-hex svg{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+}
+.logo-hex .letter{
+  position:relative;z-index:1;
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:2.8rem;
+  color:var(--g2);
+  text-shadow:0 0 24px rgba(74,222,128,0.5);
+  animation:flicker 8s ease-in-out infinite;
+}
+@keyframes flicker{
+  0%,96%,100%{opacity:1;text-shadow:0 0 24px rgba(74,222,128,0.5)}
+  97%{opacity:.7;text-shadow:0 0 4px rgba(74,222,128,0.2)}
+  98%{opacity:1;text-shadow:0 0 40px rgba(74,222,128,0.9)}
+  99%{opacity:.85}
+}
+
+/* Rotating ring */
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.spin-ring{animation:spin 20s linear infinite;transform-origin:center}
+
+.domain{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:2.4rem;
+  letter-spacing:-1px;
+  color:var(--text);
+  line-height:1;
+}
+.domain .dot{color:var(--g1)}
+.domain .com{
+  font-weight:400;
+  font-size:1.1rem;
+  color:var(--muted);
+  letter-spacing:0.1em;
+}
+
+.tagline{
+  font-size:0.7rem;
+  letter-spacing:0.25em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:-0.5rem;
+}
+
+/* Status pill */
+.status{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  padding:0.35rem 1rem;
+  border:1px solid var(--border);
+  border-radius:4px;
+  font-size:0.72rem;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--g2);
+  background:rgba(22,163,74,0.07);
+  margin-top:0.5rem;
+}
+.status-dot{
+  width:7px;height:7px;
+  border-radius:50%;
+  background:var(--g1);
+  animation:pulse-dot 1.8s ease-in-out infinite;
+}
+@keyframes pulse-dot{
+  0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,0.7)}
+  50%{box-shadow:0 0 0 5px rgba(22,163,74,0)}
+}
+
+/* Progress bar */
+.progress-wrap{
+  position:absolute;
+  bottom:2.5rem;left:2.5rem;right:2.5rem;
+  z-index:2;
+}
+.progress-label{
+  display:flex;justify-content:space-between;
+  font-size:0.65rem;letter-spacing:0.12em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-bottom:0.5rem;
+}
+.progress-bar{
+  height:2px;
+  background:var(--border);
+  border-radius:2px;
+  overflow:hidden;
+}
+.progress-fill{
+  height:100%;width:0;
+  background:linear-gradient(90deg,var(--g1),var(--g2));
+  border-radius:2px;
+  animation:fill-bar 3s 0.5s cubic-bezier(.4,0,.2,1) forwards;
+}
+@keyframes fill-bar{to{width:37%}}
+
+/* ────── RIGHT PANEL ────── */
+.right{
+  display:flex;flex-direction:column;
+  justify-content:center;
+  padding:4rem 3.5rem;
+  gap:3rem;
+}
+@media(max-width:860px){.right{padding:3rem 2rem}}
+
+/* Section label */
+.sec-label{
+  font-size:0.65rem;
+  letter-spacing:0.22em;
+  text-transform:uppercase;
+  color:var(--g1);
+  margin-bottom:0.8rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.sec-label::before{
+  content:'';
+  display:block;
+  width:24px;height:1px;
+  background:var(--g1);
+}
+
+/* Headline */
+.headline{
+  font-family:'Syne',sans-serif;
+  font-weight:800;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  line-height:1.05;
+  letter-spacing:-1.5px;
+  color:var(--text);
+}
+.headline em{
+  font-style:normal;
+  color:var(--g2);
+}
+
+.sub{
+  margin-top:1rem;
+  font-size:0.85rem;
+  line-height:1.8;
+  color:var(--muted);
+  max-width:420px;
+  font-weight:300;
+}
+
+/* ── Countdown ── */
+.countdown{
+  display:flex;
+  gap:0;
+  border:1px solid var(--border);
+  border-radius:6px;
+  overflow:hidden;
+  width:fit-content;
+}
+.cd-unit{
+  padding:1.2rem 1.5rem;
+  text-align:center;
+  border-right:1px solid var(--border);
+  min-width:85px;
+}
+.cd-unit:last-child{border-right:none}
+.cd-num{
+  font-family:'Syne',sans-serif;
+  font-weight:700;
+  font-size:2rem;
+  line-height:1;
+  color:var(--g2);
+  display:block;
+  font-variant-numeric:tabular-nums;
+}
+.cd-lbl{
+  font-size:0.6rem;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--muted);
+  margin-top:0.3rem;
+  display:block;
+}
+
+/* ── Contact ── */
+.contact{display:flex;flex-direction:column;gap:1rem}
+
+.citem{
+  display:flex;align-items:center;gap:1rem;
+  padding:0.85rem 1.2rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:6px;
+  transition:border-color .2s,background .2s,transform .18s;
+  cursor:default;
+}
+.citem:hover{
+  border-color:var(--g1);
+  background:rgba(22,163,74,0.06);
+  transform:translateX(4px);
+}
+.cicon{
+  width:36px;height:36px;flex-shrink:0;
+  border:1px solid var(--border);
+  border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--surface);
+}
+.cicon svg{width:16px;height:16px;stroke:var(--g1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctxt{flex:1}
+.ctxt .cl{font-size:0.6rem;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted)}
+.ctxt .cv{font-size:0.82rem;color:var(--text);margin-top:2px}
+.ctxt a{color:var(--g3);text-decoration:none;transition:color .2s}
+.ctxt a:hover{color:var(--g2)}
+
+/* ── Footer ── */
+.foot{
+  font-size:0.65rem;
+  letter-spacing:0.1em;
+  color:var(--muted);
+  opacity:0.6;
+  padding-top:1rem;
+  border-top:1px solid var(--border);
+}
+
+/* ── Entrance animations ── */
+.fade-up{opacity:0;transform:translateY(20px)}
+.right > *{animation:fu .7s ease forwards}
+.right > *:nth-child(1){animation-delay:.1s}
+.right > *:nth-child(2){animation-delay:.25s}
+.right > *:nth-child(3){animation-delay:.4s}
+.right > *:nth-child(4){animation-delay:.55s}
+.right > *:nth-child(5){animation-delay:.7s}
+@keyframes fu{to{opacity:1;transform:none}}
+
+.logo-wrap{animation:fu .9s .1s ease both}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
+<body>
 
-<body class="min-h-screen text-white">
+<div class="page">
 
-  <!-- Background -->
-  <div class="fixed inset-0 -z-10">
-    <div class="absolute inset-0 bg-gradient-to-br from-cyan-950 via-slate-950 to-indigo-950"></div>
-    <div class="absolute top-0 left-0 w-[500px] h-[500px] bg-cyan-500/25 blur-[120px] rounded-full glow"></div>
-    <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-purple-600/25 blur-[140px] rounded-full glow"></div>
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,255,255,.12),transparent_45%)]"></div>
+  <!-- ══ LEFT ══ -->
+  <aside class="left">
+    <div class="scan" aria-hidden="true"></div>
+    <div class="corner tl" aria-hidden="true"></div>
+    <div class="corner tr" aria-hidden="true"></div>
+    <div class="corner bl" aria-hidden="true"></div>
+    <div class="corner br" aria-hidden="true"></div>
 
-    <!-- Grid -->
-    <div class="absolute inset-0 opacity-10"
-      style="background-image: linear-gradient(rgba(255,255,255,.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.15) 1px, transparent 1px); background-size: 80px 80px;">
-    </div>
-
-    <!-- Particles -->
-    <div class="particles absolute bottom-24 left-1/4 w-[900px] h-28 bg-gradient-to-r from-transparent via-cyan-300/30 to-pink-400/30 blur-xl rounded-full"></div>
-    <div class="particles absolute bottom-36 right-20 w-[350px] h-20 bg-orange-400/40 blur-2xl rounded-full rotate-[-12deg]"></div>
-  </div>
-
-  <!-- Header -->
-  <header class="relative z-20 border-b border-white/10">
-    <div class="max-w-7xl mx-auto px-6 py-6 flex items-center">
-
-      <!-- Designed Logo -->
-      <div class="flex items-center gap-4">
-        <div class="relative w-20 h-16">
-          <div class="logo-k absolute inset-0 bg-gradient-to-br from-cyan-300 via-sky-500 to-blue-700 shadow-2xl shadow-cyan-400/50"></div>
-          <div class="logo-k absolute inset-1 bg-cyan-300/20 blur-md"></div>
-        </div>
-
-        <div>
-          <h1 class="text-4xl font-extrabold tracking-tight">
-            Koudra<span class="text-cyan-400">.com</span>
-          </h1>
-          <p class="text-sm text-slate-400 tracking-[4px] uppercase">
-            Digital Solutions
-          </p>
-        </div>
+    <div class="logo-wrap">
+      <!-- Hex logo mark -->
+      <div class="logo-hex" aria-hidden="true">
+        <!-- Outer rotating dashed ring -->
+        <svg viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+          <g class="spin-ring">
+            <polygon points="55,6 100,31 100,79 55,104 10,79 10,31"
+              fill="none" stroke="#1A3D22" stroke-width="1" stroke-dasharray="6 4"/>
+          </g>
+          <!-- Static inner hex -->
+          <polygon points="55,16 94,38 94,72 55,94 16,72 16,38"
+            fill="rgba(22,163,74,0.08)" stroke="#16A34A" stroke-width="1.2"/>
+        </svg>
+        <span class="letter">K</span>
       </div>
 
-    </div>
-  </header>
+      <!-- Brand name -->
+      <div>
+        <div class="domain">Koudra<span class="dot">.</span><span class="com">com</span></div>
+        <div class="tagline">Building the future</div>
+      </div>
 
-  <!-- Main -->
-  <main class="relative z-10 min-h-[75vh] flex items-center justify-center px-6 text-center">
-
-    <section class="max-w-4xl mx-auto">
-
-      <h2 class="float text-6xl md:text-8xl font-extrabold tracking-tight mb-8 drop-shadow-[0_0_30px_rgba(255,255,255,.6)]">
+      <div class="status">
+        <span class="status-dot" aria-hidden="true"></span>
         Coming Soon
-      </h2>
-
-      <p class="text-xl md:text-2xl text-slate-300 mb-8">
-        Building innovative digital solutions for tomorrow.
-      </p>
-
-      <p class="max-w-2xl mx-auto text-slate-400 text-lg leading-8 mb-12">
-        Koudra.com is preparing to launch a modern technology platform focused
-        on innovation, consulting, cloud solutions, AI services, and digital
-        transformation.
-      </p>
-
-      <div class="pulse-line inline-flex items-center gap-4 px-8 py-4 rounded-2xl border border-cyan-400/60 bg-slate-900/60 backdrop-blur-xl">
-        <span class="relative flex h-4 w-4">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-4 w-4 bg-cyan-300"></span>
-        </span>
-
-        <span class="text-lg font-bold uppercase tracking-wide">
-          Website Under Development
-        </span>
       </div>
+    </div>
 
-    </section>
+    <!-- Progress -->
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Development Progress</span>
+        <span id="pct">37%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ══ RIGHT ══ -->
+  <main class="right">
+
+    <!-- Headline -->
+    <div class="fade-up">
+      <div class="sec-label">Under Construction</div>
+      
+      <p class="sub">
+        We're crafting a next-generation experience.<br/>
+        Stay tuned — the wait will be worth it.
+      </p>
+    </div>
+
+    <!-- Countdown -->
+    <div class="fade-up" role="timer" aria-label="Countdown to launch">
+      <div class="sec-label">Launch Countdown</div>
+      <div class="countdown">
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-d">00</span>
+          <span class="cd-lbl">Days</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-h">00</span>
+          <span class="cd-lbl">Hours</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-m">00</span>
+          <span class="cd-lbl">Mins</span>
+        </div>
+        <div class="cd-unit">
+          <span class="cd-num" id="cd-s">00</span>
+          <span class="cd-lbl">Secs</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="fade-up">
+      <div class="sec-label">Get in Touch</div>
+      <div class="contact">
+
+        <div class="citem">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+          </div>
+          <div class="ctxt">
+            <div class="cl">Email</div>
+            <div class="cv"><a href="mailto:osman@koudra.com">osman@koudra.com</a></div>
+          </div>
+        </div>
+
+        <div class="citem">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11 19.79 19.79 0 01.07 2.18 2 2 0 012 0h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div class="ctxt">
+            <div class="cl">Phone</div>
+            <div class="cv"><a href="tel:6130000000">(613) 000-0000</a></div>
+          </div>
+        </div>
+
+        <div class="citem">
+          <div class="cicon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div class="ctxt">
+            <div class="cl">Address</div>
+            <div class="cv">Ottawa, ON, Canada</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="foot fade-up">
+      &copy; 2026 Koudra.com &nbsp;·&nbsp; All rights reserved
+    </div>
 
   </main>
+</div>
 
-  <!-- Footer -->
-  <footer class="relative z-20 border-t border-white/10 bg-slate-950/40 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-6 py-7">
-      <div class="flex flex-col md:flex-row justify-between items-center gap-5 text-sm text-slate-400">
-
-        <p>
-          © 2026 Koudra.com. All Rights Reserved.
-        </p>
-
-        <div class="flex flex-col md:flex-row gap-5 text-center">
-          <a href="mailto:osman@koudra.com" class="hover:text-cyan-400 transition">
-            ✉ osman@koudra.com
-          </a>
-
-          <a href="tel:6130000000" class="hover:text-cyan-400 transition">
-            ☎ 613-000-0000
-          </a>
-
-          <span>
-            📍 Ottawa, ON, Canada
-          </span>
-        </div>
-
-      </div>
-    </div>
-  </footer>
-
+<script>
+const launch = new Date(Date.now() + 90 * 864e5);
+function p(n){return String(n).padStart(2,'0')}
+function tick(){
+  const d = Math.max(0, launch - Date.now());
+  document.getElementById('cd-d').textContent = p(Math.floor(d/864e5));
+  document.getElementById('cd-h').textContent = p(Math.floor(d/36e5)%24);
+  document.getElementById('cd-m').textContent = p(Math.floor(d/6e4)%60);
+  document.getElementById('cd-s').textContent = p(Math.floor(d/1e3)%60);
+}
+tick(); setInterval(tick,1000);
+</script>
 </body>
 </html>
